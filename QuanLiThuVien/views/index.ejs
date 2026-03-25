@@ -1,0 +1,47 @@
+<%- include('partials/frame-top') %>
+  <div class="card p-4 mb-4">
+    <div class="d-flex align-items-start justify-content-between gap-3">
+      <div>
+        <h1 class="h3 mb-2">Library Management</h1>
+        <p class="text-muted mb-3">Demo with Singleton, Factory Method, Strategy, Observer, Decorator.</p>
+        <div class="d-flex gap-2">
+          <a class="btn btn-accent" href="/books/new">Add Book</a>
+          <a class="btn btn-outline-light" href="/search">Search</a>
+          <a class="btn btn-outline-light" href="/borrow">Borrow</a>
+        </div>
+      </div>
+      <div class="text-end">
+        <div class="text-muted">Total books</div>
+        <div class="display-6 fw-bold"><%= books.length %></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card p-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h2 class="h5 mb-0">Available Books</h2>
+      <a class="btn btn-sm btn-outline-light" href="/books">View all</a>
+    </div>
+
+    <% if (books.length === 0) { %>
+      <p class="text-muted mb-0">No books yet.</p>
+    <% } else { %>
+      <div class="row row-cols-3 g-3">
+        <% books.forEach(b => { %>
+          <div class="col">
+            <div class="card h-100 p-3">
+              <div class="d-flex align-items-start justify-content-between gap-2">
+                <div>
+                  <div class="fw-bold"><%= b.title %></div>
+                  <div class="text-muted"><%= b.author %></div>
+                </div>
+                <span class="badge"><%= b.format %></span>
+              </div>
+              <div class="mt-2 text-muted"><%= b.genre %></div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+<%- include('partials/frame-bottom') %>

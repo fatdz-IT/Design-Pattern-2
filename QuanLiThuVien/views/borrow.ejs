@@ -1,0 +1,76 @@
+<%- include('partials/frame-top') %>
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+      <h1 class="h3 mb-1">Borrow</h1>
+      <div class="text-muted">Create a borrow request with optional decorators</div>
+    </div>
+    <a class="btn btn-outline-light" href="/books">Browse Books</a>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-7">
+      <div class="card p-4">
+        <form method="post" action="/borrow">
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Your name</label>
+              <input class="form-control" name="userName" placeholder="Reader" />
+            </div>
+            <div class="col-12">
+              <label class="form-label">Book</label>
+              <select class="form-select" name="bookId">
+                <% books.forEach(b => { %>
+                  <option value="<%= b.id %>">#<%= b.id %> <%= b.title %> (<%= b.format %>)</option>
+                <% }) %>
+              </select>
+            </div>
+            <div class="col-12">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="extend" id="extend">
+                <label class="form-check-label" for="extend">Extend 7 days</label>
+              </div>
+              <div class="form-check mt-2">
+                <input class="form-check-input" type="checkbox" name="specialEdition" id="specialEdition">
+                <label class="form-check-label" for="specialEdition">Request special edition</label>
+              </div>
+            </div>
+            <div class="col-12">
+              <button class="btn btn-accent" type="submit">Borrow</button>
+            </div>
+          </div>
+        </form>
+
+        <% if (message) { %>
+          <div class="alert <%= detail ? 'alert-success' : 'alert-warning' %> mt-3 mb-0">
+            <%= message %>
+          </div>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="col-5">
+      <div class="card p-4 h-100">
+        <h2 class="h5 mb-3">Borrow detail</h2>
+        <% if (!detail) { %>
+          <p class="text-muted mb-0">Submit the form to see due days and tags.</p>
+        <% } else { %>
+          <div class="d-flex align-items-baseline justify-content-between">
+            <div class="text-muted">Due days</div>
+            <div class="h4 mb-0 fw-bold"><%= detail.dueDays %></div>
+          </div>
+          <hr style="border-color: var(--border);" />
+          <div class="text-muted mb-2">Tags</div>
+          <% if (detail.tags && detail.tags.length) { %>
+            <div class="d-flex flex-wrap gap-2">
+              <% detail.tags.forEach(t => { %>
+                <span class="badge"><%= t %></span>
+              <% }) %>
+            </div>
+          <% } else { %>
+            <div class="text-muted">(none)</div>
+          <% } %>
+        <% } %>
+      </div>
+    </div>
+  </div>
+<%- include('partials/frame-bottom') %>

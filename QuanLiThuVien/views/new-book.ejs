@@ -1,0 +1,40 @@
+<%- include('partials/frame-top') %>
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+      <h1 class="h3 mb-1">Add Book</h1>
+      <div class="text-muted">Create a new item in the catalog</div>
+    </div>
+    <a class="btn btn-outline-light" href="/books">Back to Books</a>
+  </div>
+
+  <div class="card p-4">
+    <form method="post" action="/books">
+      <div class="row g-3">
+        <div class="col-12">
+          <label class="form-label">Title</label>
+          <input class="form-control" name="title" required />
+        </div>
+        <div class="col-12">
+          <label class="form-label">Author</label>
+          <input class="form-control" name="author" required />
+        </div>
+        <div class="col-12">
+          <label class="form-label">Genre</label>
+          <input class="form-control" name="genre" required />
+        </div>
+        <div class="col-12">
+          <label class="form-label">Type</label>
+          <select class="form-select" name="type">
+            <option value="paper">Paper</option>
+            <option value="ebook">E-Book</option>
+            <option value="audio">Audio Book</option>
+          </select>
+        </div>
+        <div class="col-12 d-flex gap-2">
+          <button class="btn btn-accent" type="submit">Save</button>
+          <a class="btn btn-outline-light" href="/books">Cancel</a>
+        </div>
+      </div>
+    </form>
+  </div>
+<%- include('partials/frame-bottom') %>
